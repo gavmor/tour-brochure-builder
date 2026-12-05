@@ -1,0 +1,9 @@
+# Oxc migration status
+
+Oxfmt 0.81.0 replaces Biome formatting for `src/`; Oxlint 1.96.0 adds JavaScript/TypeScript linting. Versions are pinned. `pnpm lint` still runs Biome with formatting disabled, retaining its recommended lint rules, CSS diagnostics, inline CSS suppressions, and organize-imports assist while their equivalents are investigated. This is deliberately **not** a complete removal of Biome or a claim of rule parity.
+
+The Oxfmt configuration was generated with `pnpm exec oxfmt --migrate biome`. It maps the two-space Biome configuration and defaults, with import sorting and package sorting disabled explicitly. Existing Biome import organization remains in the supplemental check. Both commands target `src/` as the old `biome check src/` did; Oxfmt also respects `.gitignore`/`.prettierignore`, so future changes to ignore files need review. Oxlint's default correctness rules differ from Biome's recommended set; its non-null assertion warning is explicitly enabled. Oxlint warnings do not fail the command, matching the old warning behavior; Biome errors still fail it.
+
+Baseline: `pnpm lint` checked 90 files with one `noNonNullAssertion` warning. After conversion, `oxfmt --check src/` found only `src/fonts/fonts.css`; its Unicode-range wrapping was reformatted and its generator updated. No import sorting or blanket lint fixes were applied. The initial Oxlint run reported four additional `unicorn/no-useless-spread` warnings; the non-null assertion is reported by both linters.
+
+Before removing Biome, inventory and compare all effective recommended lint rules and severities, CSS and accessibility coverage, assist behavior, ignore semantics, and the four CSS `biome-ignore` directives; retain or replace checks rather than assume equivalence. Review formatter output and scope again when either tool is upgraded. CI separately runs lint, non-writing formatting check, typecheck, tests, and build.
