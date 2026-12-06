@@ -12,7 +12,9 @@ pnpm dev          # starts Vite dev server (http://localhost:5173)
 pnpm build        # production build → dist/
 pnpm preview      # preview the production build locally
 pnpm typecheck    # run TypeScript type checking
-pnpm lint         # run Biome linter
+pnpm lint         # Oxlint over src/
+pnpm fmt          # format src/ with Oxfmt
+pnpm fmt:check    # check src/ formatting without writing
 pnpm test         # run the Vitest suite once
 pnpm test:watch   # re-run tests on change
 pnpm test:e2e     # run the Playwright acceptance suite (browser, real layout)
@@ -327,6 +329,6 @@ serves the app shell for any route, enabling client-side routing.
 - [SortableJS](https://sortablejs.github.io/Sortable/) — itinerary drag-reorder
 - [zod](https://zod.dev/) — runtime validation
 - [lz-string](https://pieroxy.net/blog/pages/lz-string/index.html) — share-URL compression
-- [Biome](https://biomejs.dev/) — linting
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) — the only lint and format gates; Biome has been removed (see `docs/oxc-migration.md` for what that dropped).
 - pnpm — package manager
 - GitHub Pages — hosting

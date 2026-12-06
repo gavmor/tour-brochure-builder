@@ -927,7 +927,7 @@
   .brochure__staging-overlay,
   .leaflet-control-zoom,
   .leaflet-control-container .leaflet-top {
-    /* biome-ignore lint/complexity/noImportantStyles: beats Leaflet's own
+    /* !important beats Leaflet's own
        control styles, whose load order relative to this file is a bundler
        detail; screen chrome must never reach the paper. */
     display: none !important;
@@ -1020,10 +1020,10 @@
   }
 
   .bro-row {
-    /* biome-ignore lint/complexity/noImportantStyles: the row is a button on
+    /* !important: the row is a button on
        screen; its hover/selected treatment must not print as a grey box. */
     background: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: same — selection chrome
+    /* !important: same — selection chrome
        is a screen affordance, not part of the brochure. */
     box-shadow: none !important;
   }
@@ -1064,7 +1064,7 @@
      drops it — so the brochure prints its own copy and Leaflet's is hidden,
      which also stops the credit appearing twice in engines that do print it. */
   .leaflet-control-attribution {
-    /* biome-ignore lint/complexity/noImportantStyles: beats Leaflet's own rule. */
+    /* !important beats Leaflet's own rule. */
     display: none !important;
   }
 
